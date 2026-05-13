@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+message UsageReport {
+  map<string, float> usageMap = 1;
+  repeated string warnings = 2;
+  google.protobuf.Timestamp time = 3;
+}
+
+message Settings {
+  uint32 messPerSecond = 1;
+  float warningLevel = 2;
+}
+
+service Reporter {
+  rpc ReportUsage(google.protobuf.Empty) returns (stream UsageReport);
+  rpc UpdateSettings(Settings) returns (google.protobuf.Empty);
+}
