@@ -1,6 +1,6 @@
 # CPU Monitor
 
-A real-time CPU usage monitoring application with a gRPC backend and React frontend. Displays per-core CPU usage with customizable warning thresholds.
+A real-time CPU usage monitoring application with a Python backend and React frontend (connected using gRPC-Web). Displays per-core CPU usage with customizable warning thresholds.
 
 ![CPU Monitor Screenshot](app.png)
 
